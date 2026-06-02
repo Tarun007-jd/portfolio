@@ -341,3 +341,127 @@ window.resetForm = function () {
   successMessage.style.display = 'none';
   contactForm.style.display = 'block';
 };
+
+// ===== ABOUT SECTION: Animated Stat Counters =====
+(function () {
+  const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+  if (!statNumbers.length) return;
+
+  let counted = false;
+
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1800; // ms
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        statNumbers.forEach((el, i) => {
+          setTimeout(() => animateCount(el), i * 200);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsContainer = document.querySelector('.about-stats');
+  if (statsContainer) statsObserver.observe(statsContainer);
+})();
+
+// ===== ABOUT SECTION: Journey Card Staggered Reveal =====
+(function () {
+  const journeyCards = document.querySelectorAll('.journey-card');
+  if (!journeyCards.length) return;
+
+  journeyCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+  });
+
+  const journeyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll('.journey-card');
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, i * 150);
+        });
+        journeyObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const grid = document.querySelector('.journey-grid');
+  if (grid) journeyObserver.observe(grid);
+})();
+
+// ===== SKILLS SECTION: Animated Proficiency Bars =====
+(function () {
+  const skillFills = document.querySelectorAll('.skill-fill[data-width]');
+  if (!skillFills.length) return;
+
+  let animated = false;
+
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        skillFills.forEach((fill, i) => {
+          setTimeout(() => {
+            fill.style.width = fill.dataset.width + '%';
+          }, i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const bento = document.querySelector('.skills-bento');
+  if (bento) skillObserver.observe(bento);
+})();
+
+// ===== SKILLS SECTION: Service Card Staggered Reveal =====
+(function () {
+  const serviceCards = document.querySelectorAll('.service-card');
+  if (!serviceCards.length) return;
+
+  serviceCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+  });
+
+  const serviceObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll('.service-card');
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, i * 150);
+        });
+        serviceObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const row = document.querySelector('.services-row');
+  if (row) serviceObserver.observe(row);
+})();

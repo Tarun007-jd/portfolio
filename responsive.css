@@ -82,25 +82,21 @@
         justify-content: center;
     }
 
-    .project-card {
+    .project-card.featured {
         flex-direction: column;
+        height: auto;
     }
 
-    .project-img {
-        width: 100%;
+    .project-img-wrapper {
         height: 35rem;
-        border-radius: 2rem 2rem 0 0;
-        margin: 0;
-        padding: 1.5rem;
     }
 
-    .project-info {
+    .project-card.featured .project-img-wrapper {
+        height: 35rem;
+    }
+
+    .project-info.glass-panel {
         padding: 2.5rem;
-        text-align: left;
-    }
-
-    .project-links {
-        justify-content: flex-start;
     }
 }
 
@@ -117,12 +113,16 @@
         font-size: 2.5rem;
     }
 
-    .skills-categories {
+    .skills-bento {
         grid-template-columns: 1fr;
     }
 
-    .skills-container {
+    .services-row {
         grid-template-columns: 1fr;
+    }
+
+    .skill-meta {
+        min-width: 12rem;
     }
 
     .projects-container {
@@ -138,16 +138,38 @@
         width: 100%;
     }
 
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .about-portrait {
+        width: 22rem;
+        height: 22rem;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journey-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .about-info {
         grid-template-columns: 1fr;
     }
 
-    .project-img {
+    .project-img-wrapper {
         height: 30rem;
-        padding: 1.5rem;
     }
 
-    .project-info {
+    .project-card.featured .project-img-wrapper {
+        height: 30rem;
+    }
+
+    .project-info.glass-panel {
         padding: 2rem;
     }
 }
@@ -191,9 +213,12 @@
         gap: 1rem;
     }
 
-    .project-img {
+    .project-img-wrapper {
         height: 25rem;
-        padding: 1rem;
+    }
+
+    .project-card.featured .project-img-wrapper {
+        height: 25rem;
     }
 }
 

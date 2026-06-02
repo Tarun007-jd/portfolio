@@ -69,191 +69,340 @@
     </section>
 
     <section class="about" id="about">
-        <div class="about-content">
-            <h2 class="heading reveal-init">About <span>Me</span></h2>
-            <h3>Full Stack Developer & Problem Solver</h3>
-            <p>I build fast, scalable web apps with clean, maintainable code. I enjoy turning ideas into products and
-                improving UX with data-driven decisions.</p>
-            <p>Recently, I’ve focused on API design, React Native for mobile, and performance optimization across the
-                stack.</p>
+        <h2 class="heading reveal-init">About <span>Me</span></h2>
 
-            <!-- Quick highlights -->
-            <ul class="about-highlights">
-                <li>Built e-commerce features: auth, admin dashboards</li>
-                <li>Designed REST APIs with secure auth and caching</li>
-                <li>Shipped mobile features with React Native and support</li>
-            </ul>
+        <!-- Hero split: image + intro text -->
+        <div class="about-hero">
+            <div class="about-portrait">
+                <div class="about-portrait-ring"></div>
+                <img src="images/Profile-Picture.jpeg" alt="Tarun Dharsan R J" loading="lazy">
+                <div class="about-portrait-glow"></div>
+            </div>
 
-            <div class="about-info">
-                <div class="info-item">
-                    <h4>Projects</h4>
-                    <p>8+ Completed</p>
+            <div class="about-intro">
+                <h3 class="about-subtitle">Full Stack Developer <span>&amp;</span> Problem Solver</h3>
+                <p>I build fast, scalable web apps with clean, maintainable code. I enjoy turning ideas into products
+                    and improving UX with data-driven decisions.</p>
+                <p>Recently, I've focused on API design, React Native for mobile, and performance optimization across
+                    the stack.</p>
+                <a href="#contact" class="btn about-cta">Let's Work Together</a>
+            </div>
+        </div>
+
+        <!-- Animated stat counters -->
+        <div class="about-stats">
+            <div class="stat-card">
+                <span class="stat-number" data-target="8">0</span><span class="stat-plus">+</span>
+                <p class="stat-label">Projects Completed</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
+                <p class="stat-label">Certificates Earned</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span>
+                <p class="stat-label">Technologies Mastered</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
+                <p class="stat-label">CS Exam Score (XII)</p>
+            </div>
+        </div>
+
+        <!-- Journey highlights with icons -->
+        <div class="about-journey">
+            <h3 class="about-journey-title">What I Bring to the Table</h3>
+            <div class="journey-grid">
+                <div class="journey-card">
+                    <div class="journey-icon"><i class='bx bx-cart-alt'></i></div>
+                    <h4>E-Commerce Systems</h4>
+                    <p>Built secure auth flows, product catalogues, cart & checkout, and admin dashboards from scratch.</p>
                 </div>
-                <div class="info-item">
-                    <h4>Location</h4>
-                    <p>Coimbatore, India</p>
+                <div class="journey-card">
+                    <div class="journey-icon"><i class='bx bx-server'></i></div>
+                    <h4>API Architecture</h4>
+                    <p>Designed RESTful APIs with JWT auth, rate limiting, and intelligent caching strategies.</p>
                 </div>
-                <div class="info-item">
-                    <h4>Focus</h4>
-                    <p>Web Apps, APIs, Mobile (React Native)</p>
+                <div class="journey-card">
+                    <div class="journey-icon"><i class='bx bx-mobile-alt'></i></div>
+                    <h4>Mobile Development</h4>
+                    <p>Shipped cross-platform mobile apps with React Native, including offline-first capabilities.</p>
                 </div>
+                <div class="journey-card">
+                    <div class="journey-icon"><i class='bx bx-brain'></i></div>
+                    <h4>AI & Machine Learning</h4>
+                    <p>Explored AI-powered solutions including NLP summarizers and sign-language recognition systems.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info strip -->
+        <div class="about-info">
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <h4>Location</h4>
+                <p>Coimbatore, India</p>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🎓</div>
+                <h4>Education</h4>
+                <p>B.E CSE @ KAHE</p>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🎯</div>
+                <h4>Focus</h4>
+                <p>Web Apps, APIs, Mobile</p>
             </div>
         </div>
     </section>
 
     <section class="skills" id="skills">
         <h2 class="heading reveal-init">My <span>Skills</span></h2>
+        <p class="skills-subtitle">Technologies and tools I use to bring ideas to life</p>
 
-        <div class="skills-categories">
-            <div class="category">
-                <h3>Frontend Development</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">HTML5</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">React Native</span>
+        <!-- Skill cards with proficiency bars -->
+        <div class="skills-bento">
+
+            <!-- Frontend -->
+            <div class="skill-group">
+                <div class="skill-group-header">
+                    <div class="skill-group-icon"><i class='bx bx-palette'></i></div>
+                    <h3>Frontend</h3>
+                </div>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-html5'></i><span>HTML5</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-css3'></i><span>CSS3</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-javascript'></i><span>JavaScript</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-react'></i><span>React Native</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="category">
-                <h3>Backend & Data Base Development</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">REST APIs</span>
+            <!-- Backend -->
+            <div class="skill-group">
+                <div class="skill-group-header">
+                    <div class="skill-group-icon"><i class='bx bx-server'></i></div>
+                    <h3>Backend & Database</h3>
+                </div>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-python'></i><span>Python</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bx-code-curly'></i><span>C++</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-mongodb'></i><span>MongoDB</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bx-data'></i><span>MySQL</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bx-transfer-alt'></i><span>REST APIs</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="category">
-                <h3>Tools & Technologies</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">Git & GitHub</span>
-                    <span class="skill-tag">VS Code</span>
+            <!-- Tools -->
+            <div class="skill-group">
+                <div class="skill-group-header">
+                    <div class="skill-group-icon"><i class='bx bx-wrench'></i></div>
+                    <h3>Tools & Workflow</h3>
+                </div>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-git'></i><span>Git & GitHub</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bxl-visual-studio'></i><span>VS Code</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bx-terminal'></i><span>CLI / Terminal</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-meta"><i class='bx bx-bug-alt'></i><span>Debugging</span></div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="skills-container">
-            <div class="skills-box">
-                <i class='bx bx-code-alt'></i>
-                <h3>Web Development</h3>
-                <p>Building modern, responsive websites using the latest technologies and best practices.
-                    Focus on performance, accessibility, and user experience.</p>
+        <!-- What I Do — services row -->
+        <div class="services-row">
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <i class='bx bx-code-alt'></i>
+                </div>
+                <h4>Web Development</h4>
+                <p>Responsive, performant, and accessible websites built with modern best practices.</p>
             </div>
-            <div class="skills-box">
-                <i class='bx bxs-paint'></i>
-                <h3>UI/UX Design</h3>
-                <p>Creating intuitive and beautiful user interfaces that enhance user engagement.
-                    Expertise in modern design principles and frameworks.</p>
-                <!-- </div>
-            <div class="skills-box">
-                <i class='bx bx-bar-chart-alt'></i>
-                <h3>Performance Optimization</h3>
-                <p>Optimizing applications for speed and efficiency. SEO optimization and implementing 
-                   best practices for better search engine rankings.</p>
-            </div> -->
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <i class='bx bxs-paint'></i>
+                </div>
+                <h4>UI/UX Design</h4>
+                <p>Intuitive interfaces that delight users with thoughtful interactions and clean aesthetics.</p>
             </div>
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <i class='bx bx-mobile-alt'></i>
+                </div>
+                <h4>Mobile Apps</h4>
+                <p>Cross-platform mobile applications with React Native — fast, native-like experiences.</p>
+            </div>
+        </div>
+
+        <!-- Scrolling tech ticker -->
+        <div class="tech-ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React Native</span><span>Python</span><span>C++</span><span>MongoDB</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>VS Code</span><span>Node.js</span><span>AI/ML</span><span>NLP</span>
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React Native</span><span>Python</span><span>C++</span><span>MongoDB</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>VS Code</span><span>Node.js</span><span>AI/ML</span><span>NLP</span>
+            </div>
+        </div>
     </section>
 
     <section class="projects" id="projects">
         <h2 class="heading reveal-init">Featured <span>Projects</span></h2>
+        <p class="projects-subtitle reveal-init">A selection of my best work and side projects</p>
+        
         <div class="projects-container">
-            <!-- Existing cards replaced / extended -->
-            <div class="project-card highlight">
-                <div class="project-img skeleton">
+            
+            <!-- Featured Project (Full Width) -->
+            <div class="project-card featured">
+                <div class="project-img-wrapper">
                     <img src="images/Projects/E-Commerce App.png" data-fallback="images/Projects/placeholder.png"
-                        alt="E-Commerce Mobile App" loading="lazy" width="640" height="360"
+                        alt="E-Commerce Mobile App" loading="lazy" width="800" height="450"
                         onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <a href="#" class="project-btn" aria-label="Live Demo" title="Live Demo"><i class='bx bx-link-external'></i></a>
+                            <a href="#" class="project-btn" aria-label="Source Code" title="Source Code"><i class='bx bxl-github'></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="project-info">
-                    <h3>E-Commerce Mobile App</h3>
-                    <p>Secure auth, product browsing, cart, orders; caching layer for product list.</p>
+                <div class="project-info glass-panel">
+                    <div class="project-header">
+                        <h3>E-Commerce Mobile App</h3>
+                        <span class="project-badge">Featured</span>
+                    </div>
+                    <p>A full-stack mobile e-commerce platform featuring secure authentication, dynamic product catalogues, cart management, seamless checkout flows, and a custom caching layer for blazing fast product loading.</p>
                     <div class="project-tags">
                         <span>React Native</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span>
                     </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="btn-small" aria-label="E-Commerce Demo">Demo</a>
-                        <a href="#" class="btn-small" aria-label="E-Commerce Code">Code</a>
-                    </div> -->
                 </div>
             </div>
 
+            <!-- Project 2 -->
             <div class="project-card">
-                <div class="project-img skeleton">
+                <div class="project-img-wrapper">
                     <img src="images/Projects/JD Cafe.png" data-fallback="images/Projects/placeholder.png"
                         alt="JD Cafe Website" loading="lazy" width="640" height="360"
                         onerror="this.onerror=null;this.src=this.dataset.fallback;">
-                </div>
-                <div class="project-info">
-                    <h3>JD Cafe Website</h3>
-                    <p>A responsive and visually appealing website for a local cafe, built with a focus on clean design
-                        and user experience.</p>
-                    <div class="project-tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <a href="#" class="project-btn" aria-label="Live Demo" title="Live Demo"><i class='bx bx-link-external'></i></a>
+                        </div>
                     </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="btn-small" aria-label="JD Cafe Demo">Demo</a>
-                        <a href="#" class="btn-small" aria-label="JD Cafe Code">Code</a>
-                    </div> -->
+                </div>
+                <div class="project-info glass-panel">
+                    <div class="project-header">
+                        <h3>JD Cafe Website</h3>
+                    </div>
+                    <p>A responsive and visually appealing promotional website for a local cafe, emphasizing brand identity, menu showcase, and user-friendly navigation.</p>
+                    <div class="project-tags">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                    </div>
                 </div>
             </div>
 
+            <!-- Project 3 -->
             <div class="project-card">
-                <div class="project-img skeleton">
+                <div class="project-img-wrapper">
                     <img src="images/Projects/Learning App.png" data-fallback="images/Projects/placeholder.png"
                         alt="AI Sign Language Learning App" loading="lazy" width="640" height="360"
                         onerror="this.onerror=null;this.src=this.dataset.fallback;">
-                </div>
-                <div class="project-info">
-                    <h3>AI Sign Language App</h3>
-                    <p>An app for deaf & mute users to learn sign language. Features an AI-powered "Sign Language
-                        Mirror" for real-time feedback.</p>
-                    <div class="project-tags">
-                        <span>React Native</span><span>AI</span><span>REST API</span>
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <a href="#" class="project-btn" aria-label="Source Code" title="Source Code"><i class='bx bxl-github'></i></a>
+                        </div>
                     </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="btn-small" aria-label="AI Tutor Demo">Demo</a>
-                        <a href="#" class="btn-small" aria-label="AI Tutor Code">Code</a>
-                    </div> -->
+                </div>
+                <div class="project-info glass-panel">
+                    <div class="project-header">
+                        <h3>AI Sign Language App</h3>
+                    </div>
+                    <p>An accessible app for deaf & mute users to learn sign language, featuring an innovative AI-powered "Sign Language Mirror" providing real-time feedback on gestures.</p>
+                    <div class="project-tags">
+                        <span>React Native</span><span>AI / ML</span><span>REST API</span>
+                    </div>
                 </div>
             </div>
 
+            <!-- Project 4 -->
             <div class="project-card">
-                <div class="project-img skeleton">
+                <div class="project-img-wrapper">
                     <img src="images/Projects/To-do-list App.png" data-fallback="images/Projects/placeholder.png"
                         alt="To-do List App" loading="lazy" width="640" height="360"
                         onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <a href="#" class="project-btn" aria-label="Source Code" title="Source Code"><i class='bx bxl-github'></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="project-info">
-                    <h3>To-do List App</h3>
-                    <p>A clean and simple to-do list application to manage daily tasks, built with React Native for a
-                        seamless mobile experience.</p>
+                <div class="project-info glass-panel">
+                    <div class="project-header">
+                        <h3>To-do List App</h3>
+                    </div>
+                    <p>A clean, distraction-free task management mobile application built for seamless productivity and persistent local storage.</p>
                     <div class="project-tags">
                         <span>React Native</span><span>AsyncStorage</span>
                     </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="btn-small" aria-label="To-do App Demo">Demo</a>
-                        <a href="#" class="btn-small" aria-label="To-do App Code">Code</a>
-                    </div> -->
                 </div>
             </div>
 
+            <!-- Project 5 -->
             <div class="project-card">
-                <div class="project-img skeleton">
+                <div class="project-img-wrapper">
                     <img src="images/Projects/AI Summarizer.png" data-fallback="images/Projects/placeholder.png"
                         alt="AI Summarizer App" loading="lazy" width="640" height="360"
                         onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <a href="#" class="project-btn" aria-label="Live Demo" title="Live Demo"><i class='bx bx-link-external'></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="project-info">
-                    <h3>AI Summarizer</h3>
-                    <p>An intelligent text summarization tool that leverages AI to generate concise summaries from long-form content.</p>
+                <div class="project-info glass-panel">
+                    <div class="project-header">
+                        <h3>AI Summarizer</h3>
+                    </div>
+                    <p>An intelligent text processing tool that leverages Natural Language Processing to generate concise, readable summaries from lengthy articles.</p>
                     <div class="project-tags">
-                        <span>Python</span><span>AI/ML</span><span>NLP</span>
+                        <span>Python</span><span>AI / ML</span><span>NLP</span>
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 
