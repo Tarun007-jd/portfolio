@@ -142,15 +142,48 @@ window.addEventListener('load', () => {
   }
 
   function initStars() {
-    const count = Math.floor((w * h) / 15000);
-    stars = new Array(count).fill(0).map(() => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      z: Math.random() * 0.8 + 0.2,
-      r: Math.random() * 1.3 + 0.2,
-      tw: Math.random() * 1000,
-      c: `rgba(${180 + Math.floor(Math.random() * 75)}, ${200 + Math.floor(Math.random() * 55)}, 255, ${Math.random() * 0.8 + 0.2})`
-    }));
+    // Adjust count to balance having all stars be larger sparkles
+    const count = Math.floor((w * h) / 9000);
+    stars = new Array(count).fill(0).map(() => {
+      // Determine star color based on real star temperatures roughly
+      const colorType = Math.random();
+      let r, g, b;
+      if (colorType < 0.6) {
+        // White-blue
+        r = 200 + Math.random() * 55;
+        g = 220 + Math.random() * 35;
+        b = 255;
+      } else if (colorType < 0.8) {
+        // Pure white
+        r = 240 + Math.random() * 15;
+        g = 240 + Math.random() * 15;
+        b = 255;
+      } else if (colorType < 0.95) {
+        // Yellowish
+        r = 255;
+        g = 250 + Math.random() * 5;
+        b = 200 + Math.random() * 40;
+      } else {
+        // Reddish
+        r = 255;
+        g = 180 + Math.random() * 40;
+        b = 150 + Math.random() * 40;
+      }
+
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        z: Math.random() * 0.8 + 0.2, // depth for parallax and scaling
+        // All stars are sparkles of varying random sizes
+        r: Math.random() < 0.6 ? (Math.random() * 1.5 + 1.0) : (Math.random() * 2.5 + 2.0),
+        twinkleSpeed: Math.random() * 0.003 + 0.001,
+        twinkleOffset: Math.random() * Math.PI * 2,
+        // Most stars twinkle
+        twinkleAmp: Math.random() < 0.8 ? (Math.random() * 0.5 + 0.3) : 0,
+        rgb: `${Math.floor(r)}, ${Math.floor(g)}, ${Math.floor(b)}`,
+        baseAlpha: Math.random() * 0.5 + 0.3
+      };
+    });
   }
 
   function draw() {
@@ -162,21 +195,53 @@ window.addEventListener('load', () => {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
+    const now = Date.now();
+
     stars.forEach(s => {
       const parallaxX = (mouseX - w / 2) * 0.002 * s.z;
       const parallaxY = (mouseY - h / 2) * 0.002 * s.z;
-      const x = s.x - parallaxX;
-      const y = s.y - parallaxY;
+      let x = s.x - parallaxX;
+      let y = s.y - parallaxY;
+
+      // Wrap around so stars don't leave edges bare on mouse move
+      if (x < 0) x += w;
+      else if (x > w) x -= w;
+      if (y < 0) y += h;
+      else if (y > h) y -= h;
+
+      const drawSize = s.r * s.z;
 
       ctx.beginPath();
-      ctx.arc(x, y, s.r * s.z, 0, Math.PI * 2);
-      ctx.fillStyle = s.c;
+      // Draw 4-pointed sparkle shape for all stars
+      ctx.moveTo(x, y - drawSize);
+      ctx.quadraticCurveTo(x, y, x + drawSize, y);
+      ctx.quadraticCurveTo(x, y, x, y + drawSize);
+      ctx.quadraticCurveTo(x, y, x - drawSize, y);
+      ctx.quadraticCurveTo(x, y, x, y - drawSize);
+      ctx.closePath();
+
+      let alpha = s.baseAlpha;
+      if (s.twinkleAmp > 0) {
+        alpha += Math.sin(now * s.twinkleSpeed + s.twinkleOffset) * s.twinkleAmp;
+        alpha = Math.max(0.1, Math.min(alpha, 1)); // clamp alpha
+      }
+
+      ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
       ctx.fill();
 
-      // twinkle
-      const alpha = 0.6 + 0.4 * Math.sin((Date.now() + s.tw) * 0.004);
-      ctx.fillStyle = s.c.replace(/rgba\(([^)]+),\s*([0-9.]+)\)/, (m, rgb, a) => `rgba(${rgb}, ${alpha})`);
-      ctx.fill();
+      // Optional: Add a subtle glow specifically for the larger sparkles
+      if (s.r > 2.0 && alpha > 0.4) {
+        const glowSize = drawSize * 2.0;
+        ctx.beginPath();
+        ctx.moveTo(x, y - glowSize);
+        ctx.quadraticCurveTo(x, y, x + glowSize, y);
+        ctx.quadraticCurveTo(x, y, x, y + glowSize);
+        ctx.quadraticCurveTo(x, y, x - glowSize, y);
+        ctx.quadraticCurveTo(x, y, x, y - glowSize);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${s.rgb}, ${alpha * 0.3})`;
+        ctx.fill();
+      }
     });
     requestAnimationFrame(draw);
   }
@@ -193,7 +258,7 @@ window.addEventListener('load', () => {
 })();
 
 // Image skeleton & fallback finalize
-document.querySelectorAll('.project-img img').forEach(img => {
+document.querySelectorAll('.project-img-wrapper img').forEach(img => {
   const parent = img.parentElement;
   function done() { parent.classList.remove('skeleton'); }
   if (img.complete && img.naturalWidth) done();

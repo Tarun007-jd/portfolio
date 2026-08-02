@@ -1,6 +1,18 @@
 /* Certificates Section */
+:root {
+    --float-satellite: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSA1aC0yVjNoLTJ2Mkg5VjNIN3YySDVjLTEuMSAwLTIgLjktMiAydjEwYzAgMS4xLjkgMiAyIDJoMnYyaDJ2LTJoNnYyaDJ2LTJoMmMxLjEgMCAyLS45IDItMlY3YzAtMS4xLS45LTItMi0yek03IDE1SDVWOWgydjZ6bTEyIDBoLTJWOWgydjZ6TTExIDExaDJ2MmgtMnYtMnoiLz48L3N2Zz4=');
+    --float-ship: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOS43OCAyLjJhMiAyIDAgMCAwLTIuNC0uMWMtNCAyLjgtNS4zIDctNS40IDcuMmwtMi44LS43YTIgMiAwIDAgMC0yLjEuN2wtMy4zIDRhMSAxIDAgMCAwIC41IDEuNmw0LjIgMS42IDEuNyA0LjJhMSAxIDAgMCAwIDEuNi41bDQtMy4zYTIgMiAwIDAgMCAuNy0yLjFsLS43LTIuOGMuMi0uMSA0LjQtMS40IDcuMi01LjRhMiAyIDAgMCAwLS4xLTIuNGwtMy0zem0tNi4yIDguNmEyIDIgMCAxIDEgMi44LTIuOCAyIDIgMCAwIDEtMi44IDIuOHoiPjwvcGF0aD48L3N2Zz4=');
+    --float-moon: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMS45OSAxNS4yMmMtMS4zOC4yOS0yLjgzLjMzLTQuMy4wNi00LjktMS4wMi04LjU4LTUuMzItOC41OC0xMC4yOCAwLTEuMDUuMTUtMi4wNy40NS0zQzUuNjkgMy4wMSAyIDYuNzggMiAxMS41IDIgMTYuNzUgNi4yNSAyMSAxMS41IDIxYzQuNzIgMCA4LjQ5LTMuNjkgOS41LTcuNjYtLjM0LjMtLjcxLjU5LTEuMDEuODh6Ii8+PC9zdmc+');
+    --float-astronaut: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzguMTMgMiA1IDUuMTMgNSA5YzAgMi4zOCAxLjE5IDQuNDcgMyA1Ljc0VjE3YzAgMS4xLjkgMiAyIDJoNGMxLjEgMCAyLS45IDItMnYtMi4yNmMxLjgxLTEuMjcgMy0zLjM2IDMtNS43NCAwLTMuODctMy4xMy03LTctN3ptMCAxMWMtMi4yMSAwLTQtMS43OS00LTRzMS43OS00IDQtNCA0IDEuNzkgNCA0LTEuNzkgNC00IDR6Ij48L3BhdGg+PC9zdmc+');
+    --float-planet: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMi43IDEzLjNsLTIuMS0xYTguNSA4LjUgMCAxIDAtNy4zIDcuM2wxIDIuMWMuMy41LjkuOCAxLjUuOC4yIDAgLjQgMCAuNi0uMSAxLS40IDEuMi0xLjcuNS0yLjVsLTEtMS4zYzIuNC0uNiA0LjMtMi41IDQuOS00LjlsMS4zIDFjLjguNyAyLjEuNSAyLjUtLjUuMS0uMi4yLS40LjEtLjYtLjItLjYtLjgtMS4yLTEuNS0xLjN6TTEyIDE4LjVBNi41IDYuNSAwIDEgMSAxOC41IDEyIDYuNSA2LjUgMCAwIDEgMTIgMTguNXoiLz48L3N2Zz4=');
+    --float-ufo: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzcuMzggMiAzLjUgNS4yIDIuMiA5LjUgMSA5Ljg4IDAgMTAuODcgMCAxMmMwIDEuNDggMS40OCAyLjcgMy41IDMuMyAyLjUgMS4xIDUuNCAxLjcgOC41IDEuN3M2LS42IDguNS0xLjdDMjIuNTIgMTQuNyAyNCAxMy40OCAyNCAxMmMwLTEuMTMtMS0yLjEyLTIuMi0yLjVDMjAuNSA1LjIgMTYuNjIgMiAxMiAyem0wIDJjMy41NCAwIDYuNTUgMi4yIDcuNjMgNS40SDQuMzdDNS40NSA2LjIgOC40NiA0IDEyIDR6Ij48L3BhdGg+PC9zdmc+');
+    --float-alien: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMmMwIDYuNjMgNC41IDEwIDEwIDEwczEwLTMuMzcgMTAtMTBjMC01LjUyLTQuNDgtMTAtMTAtMTB6bS0zLjUgMTFjLTEuMzggMC0yLjUtMS41Ny0yLjUtMy41UzcuMTIgNiA4LjUgNiAxMSA3LjU3IDExIDkuNSA5Ljg4IDEzIDguNSAxM3ptNyAwYy0xLjM4IDAtMi41LTEuNTctMi41LTMuNXMxLjEyLTMuNSAyLjUtMy41IDIuNSAxLjU3IDIuNSAzLjUtMS4xMiAzLjUtMi41IDMuNXoiLz48L3N2Zz4=');
+}
+
 .certificates {
     padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
 }
 
 .certificates .heading {
@@ -196,7 +208,30 @@
     justify-content: space-between;
     align-items: center;
     gap: 8rem;
-    background: var(--bg-color);
+    background: transparent;
+    position: relative;
+}
+
+.home::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    right: 20%;
+    width: 35px;
+    height: 35px;
+    background-image: var(--float-ufo);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.6;
+    animation: floatUFO 18s infinite ease-in-out;
+}
+
+@keyframes floatSatellite {
+    0% { transform: translate(0, 0) rotate(-15deg); }
+    50% { transform: translate(-40px, -20px) rotate(10deg); }
+    100% { transform: translate(0, 0) rotate(-15deg); }
 }
 
 .home-content {
@@ -272,9 +307,33 @@
 
 /* ABOUT SECTION */
 .about {
-    background: var(--second-bg-color);
+    background: transparent;
     position: relative;
     overflow: hidden;
+}
+
+.about::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: 15%;
+    width: 25px;
+    height: 25px;
+    background-image: var(--float-ship);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.6;
+    animation: floatShip 15s infinite ease-in-out;
+}
+
+@keyframes floatShip {
+    0% { transform: translate(0, 0) rotate(15deg); }
+    25% { transform: translate(-30px, -20px) rotate(5deg); }
+    50% { transform: translate(-60px, 10px) rotate(-10deg); }
+    75% { transform: translate(-30px, 30px) rotate(5deg); }
+    100% { transform: translate(0, 0) rotate(15deg); }
 }
 
 .about::before {
@@ -567,11 +626,33 @@
 
 /* EDUCATION SECTION */
 .education {
-    background: var(--bg-color);
+    background: transparent;
     color: var(--text-color);
     position: relative;
     padding-top: 8rem;
     padding-bottom: 8rem;
+}
+
+.education::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 35px;
+    height: 35px;
+    background-image: var(--float-moon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.5;
+    animation: floatMoon 20s infinite ease-in-out;
+}
+
+@keyframes floatMoon {
+    0% { transform: translate(0, 0) rotate(-10deg); }
+    50% { transform: translate(20px, 40px) rotate(10deg); }
+    100% { transform: translate(0, 0) rotate(-10deg); }
 }
 
 .education::before {
@@ -705,8 +786,31 @@
 
 /* SKILLS SECTION */
 .skills {
-    background: var(--second-bg-color);
+    background: transparent;
     overflow: hidden;
+    position: relative;
+}
+
+.skills::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 8%;
+    width: 30px;
+    height: 30px;
+    background-image: var(--float-astronaut);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.6;
+    animation: floatAstronaut 18s infinite ease-in-out;
+}
+
+@keyframes floatAstronaut {
+    0% { transform: translate(0, 0) rotate(5deg); }
+    50% { transform: translate(25px, -35px) rotate(-15deg); }
+    100% { transform: translate(0, 0) rotate(5deg); }
 }
 
 .skills-subtitle {
@@ -975,10 +1079,33 @@
 
 /* PROJECTS SECTION */
 .projects {
-    background: var(--bg-color);
+    background: transparent;
     position: relative;
     padding: 10rem 9% 5rem;
     overflow: hidden;
+}
+
+.projects::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    width: 40px;
+    height: 40px;
+    background-image: var(--float-planet);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.5;
+    animation: floatPlanet 25s infinite ease-in-out;
+}
+
+@keyframes floatPlanet {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(-30px, 20px) rotate(-15deg); }
+    66% { transform: translate(-10px, -20px) rotate(15deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
 }
 
 .projects::before {
@@ -1202,7 +1329,30 @@
 
 /* CONTACT SECTION */
 .contact {
-    background: var(--second-bg-color);
+    background: transparent;
+    position: relative;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: 15%;
+    width: 30px;
+    height: 30px;
+    background-image: var(--float-ufo);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.6;
+    animation: floatUFO 18s infinite ease-in-out;
+}
+
+@keyframes floatUFO {
+    0% { transform: translate(0, 0) rotate(5deg); }
+    50% { transform: translate(40px, -30px) rotate(-5deg); }
+    100% { transform: translate(0, 0) rotate(5deg); }
 }
 
 .contact-description {
@@ -1324,13 +1474,36 @@
 
 /* FOOTER */
 .footer {
-    background: var(--bg-color);
-    padding: 5rem 9%;
+    background: transparent;
+    padding: 2rem 9%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3rem;
+    gap: 1rem;
     border-top: 1px solid rgba(0, 217, 255, 0.1);
+    position: relative;
+}
+
+.footer::after {
+    content: '';
+    position: absolute;
+    bottom: 30%;
+    right: 15%;
+    width: 25px;
+    height: 25px;
+    background-image: var(--float-alien);
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.5;
+    animation: floatAlien 12s infinite ease-in-out;
+}
+
+@keyframes floatAlien {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-15px, -15px) rotate(15deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
 }
 
 .footer::before {
@@ -1338,7 +1511,7 @@
     width: 100px;
     height: 4px;
     background: linear-gradient(90deg, var(--main-color), var(--accent-color));
-    margin: 0 auto 5rem;
+    margin: 0 auto 2rem;
     border-radius: 2px;
 }
 
@@ -1434,10 +1607,118 @@
 
 .footer-text {
     text-align: center;
-    margin-top: 2rem;
+    margin-top: 1rem;
 }
 
 .footer-text p {
     font-size: 1.5rem;
     opacity: 0.7;
+}
+
+/* SECOND FLOATING ICON PER SECTION */
+.float-icon {
+    position: absolute;
+    display: block;
+    width: 30px;
+    height: 30px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.5;
+}
+
+.home .float-icon {
+    top: 18%;
+    left: 10%;
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
+    background-image: var(--float-planet);
+    animation: floatPlanet 25s infinite ease-in-out;
+    animation-delay: 3s;
+}
+
+.about .float-icon {
+    bottom: 12%;
+    left: 10%;
+    width: 28px;
+    height: 28px;
+    opacity: 0.6;
+    background-image: var(--float-ship);
+    animation: floatShip 15s infinite ease-in-out;
+    animation-delay: 2s;
+}
+
+.skills .float-icon {
+    bottom: 12%;
+    right: 10%;
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
+    background-image: var(--float-astronaut);
+    animation: floatAstronaut 18s infinite ease-in-out;
+    animation-delay: 4s;
+}
+
+.projects .float-icon {
+    bottom: 12%;
+    left: 8%;
+    width: 36px;
+    height: 36px;
+    background-image: var(--float-planet);
+    animation: floatPlanet 25s infinite ease-in-out;
+    animation-delay: 5s;
+}
+
+.certificates .float-icon {
+    top: 12%;
+    right: 8%;
+    width: 32px;
+    height: 32px;
+    background-image: var(--float-planet);
+    animation: floatPlanet 25s infinite ease-in-out;
+}
+
+.certificates .float-icon:nth-of-type(2) {
+    top: auto;
+    bottom: 10%;
+    left: 8%;
+    right: auto;
+    width: 28px;
+    height: 28px;
+    background-image: var(--float-moon);
+    animation: floatMoon 20s infinite ease-in-out;
+    animation-delay: 3s;
+}
+
+.education .float-icon {
+    top: 12%;
+    right: 10%;
+    width: 32px;
+    height: 32px;
+    background-image: var(--float-moon);
+    animation: floatMoon 20s infinite ease-in-out;
+    animation-delay: 2s;
+}
+
+.contact .float-icon {
+    top: 15%;
+    right: 12%;
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
+    background-image: var(--float-ufo);
+    animation: floatUFO 18s infinite ease-in-out;
+    animation-delay: 4s;
+}
+
+.footer .float-icon {
+    top: 35%;
+    left: 14%;
+    width: 26px;
+    height: 26px;
+    background-image: var(--float-alien);
+    animation: floatAlien 12s infinite ease-in-out;
+    animation-delay: 2s;
 }

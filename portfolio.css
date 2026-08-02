@@ -32,23 +32,89 @@ html {
 }
 
 body {
-    background: radial-gradient(ellipse at bottom, #0b1c2a 0%, #080d13 50%, #06090f 100%);
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, #0b1c2a 0%, #080d13 50%, #06090f 100%);
+    background-attachment: fixed;
     color: var(--text-color);
     position: relative;
 }
 
-body::before {
+@keyframes sparkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 1; }
+}
+
+body::before, body::after {
     content: '';
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background:
-        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: -1;
+}
+
+body::before {
+    background-image: 
+        radial-gradient(circle at 40px 60px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 150px 200px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 250px 80px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 350px 300px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 500px 100px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 650px 400px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 800px 200px, #ffffff 1.5px, transparent 2.5px);
+    background-size: 850px 500px;
+    animation: sparkle 4s infinite ease-in-out;
+}
+
+body::after {
+    background-image: 
+        radial-gradient(circle at 80px 150px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 200px 50px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 300px 250px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 450px 350px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 600px 150px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 750px 300px, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 900px 50px, #ffffff 1.5px, transparent 2.5px);
+    background-size: 950px 450px;
+    animation: sparkle 5s infinite ease-in-out 2s;
+}
+
+/* Magical Shooting Stars */
+html::before, html::after {
+    content: '';
+    position: fixed;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 60%, #ffffff 100%);
+    border-radius: 999px;
+    filter: drop-shadow(0 0 10px var(--main-color));
+    pointer-events: none;
+    z-index: -1;
+}
+
+html::before {
+    top: 0%;
+    left: 70%;
+    width: 250px;
+    height: 3px;
+    animation: magical-shoot 14s infinite ease-in-out;
+}
+
+html::after {
+    top: -10%;
+    left: 90%;
+    width: 300px;
+    height: 2px;
+    animation: magical-shoot 22s infinite ease-in-out 9s;
+}
+
+@keyframes magical-shoot {
+    0% { transform: rotate(135deg) translateX(-200px) scale(0.2); opacity: 0; }
+    8% { opacity: 1; transform: rotate(135deg) translateX(800px) scale(1); }
+    22% { transform: rotate(135deg) translateX(2500px) scale(0.2); opacity: 0; }
+    100% { transform: rotate(135deg) translateX(2500px) scale(0.2); opacity: 0; }
 }
 
 section {
@@ -182,7 +248,7 @@ section {
 /* ============ Certificates Section ============ */
 .certificates {
     padding: 80px 5%;
-    background: var(--second-bg-color);
+    background: transparent;
 }
 
 .certificates .heading {
