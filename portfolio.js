@@ -135,15 +135,14 @@ window.addEventListener('load', () => {
   let stars = [], w, h, mouseX = 0, mouseY = 0;
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    w = canvas.width = rect.width;
-    h = canvas.height = rect.height;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
     initStars();
   }
 
   function initStars() {
     // Adjust count to balance having all stars be larger sparkles
-    const count = Math.floor((w * h) / 9000);
+    const count = Math.floor((w * h) / 2250);
     stars = new Array(count).fill(0).map(() => {
       // Determine star color based on real star temperatures roughly
       const colorType = Math.random();
@@ -174,9 +173,8 @@ window.addEventListener('load', () => {
         x: Math.random() * w,
         y: Math.random() * h,
         z: Math.random() * 0.8 + 0.2, // depth for parallax and scaling
-        // All stars are sparkles of varying random sizes
-        r: Math.random() < 0.6 ? (Math.random() * 1.5 + 1.0) : (Math.random() * 2.5 + 2.0),
-        twinkleSpeed: Math.random() * 0.003 + 0.001,
+        type: Math.random() < 0.5 ? 'star' : 'sparkle',
+        r: Math.random() < 0.7 ? (Math.random() * 1.5 + 0.5) : (Math.random() * 3.5 + 1.5),
         twinkleOffset: Math.random() * Math.PI * 2,
         // Most stars twinkle
         twinkleAmp: Math.random() < 0.8 ? (Math.random() * 0.5 + 0.3) : 0,
@@ -212,12 +210,26 @@ window.addEventListener('load', () => {
       const drawSize = s.r * s.z;
 
       ctx.beginPath();
-      // Draw 4-pointed sparkle shape for all stars
-      ctx.moveTo(x, y - drawSize);
-      ctx.quadraticCurveTo(x, y, x + drawSize, y);
-      ctx.quadraticCurveTo(x, y, x, y + drawSize);
-      ctx.quadraticCurveTo(x, y, x - drawSize, y);
-      ctx.quadraticCurveTo(x, y, x, y - drawSize);
+      if (s.type === 'star') {
+        const spikes = 5;
+        const outerRadius = drawSize;
+        const innerRadius = drawSize * 0.4;
+        const step = Math.PI / spikes;
+        let rot = (Math.PI / 2) * 3;
+        ctx.moveTo(x, y - outerRadius);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(x + Math.cos(rot) * outerRadius, y + Math.sin(rot) * outerRadius);
+          rot += step;
+          ctx.lineTo(x + Math.cos(rot) * innerRadius, y + Math.sin(rot) * innerRadius);
+          rot += step;
+        }
+      } else {
+        ctx.moveTo(x, y - drawSize);
+        ctx.quadraticCurveTo(x, y, x + drawSize, y);
+        ctx.quadraticCurveTo(x, y, x, y + drawSize);
+        ctx.quadraticCurveTo(x, y, x - drawSize, y);
+        ctx.quadraticCurveTo(x, y, x, y - drawSize);
+      }
       ctx.closePath();
 
       let alpha = s.baseAlpha;
@@ -229,16 +241,32 @@ window.addEventListener('load', () => {
       ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
       ctx.fill();
 
-      // Optional: Add a subtle glow specifically for the larger sparkles
+      // Optional: Add a subtle glow specifically for the larger stars
       if (s.r > 2.0 && alpha > 0.4) {
         const glowSize = drawSize * 2.0;
+        
         ctx.beginPath();
-        ctx.moveTo(x, y - glowSize);
-        ctx.quadraticCurveTo(x, y, x + glowSize, y);
-        ctx.quadraticCurveTo(x, y, x, y + glowSize);
-        ctx.quadraticCurveTo(x, y, x - glowSize, y);
-        ctx.quadraticCurveTo(x, y, x, y - glowSize);
+        if (s.type === 'star') {
+          const spikes = 5;
+          const glowInner = glowSize * 0.4;
+          const step = Math.PI / spikes;
+          let rotGlow = (Math.PI / 2) * 3;
+          ctx.moveTo(x, y - glowSize);
+          for (let i = 0; i < spikes; i++) {
+            ctx.lineTo(x + Math.cos(rotGlow) * glowSize, y + Math.sin(rotGlow) * glowSize);
+            rotGlow += step;
+            ctx.lineTo(x + Math.cos(rotGlow) * glowInner, y + Math.sin(rotGlow) * glowInner);
+            rotGlow += step;
+          }
+        } else {
+          ctx.moveTo(x, y - glowSize);
+          ctx.quadraticCurveTo(x, y, x + glowSize, y);
+          ctx.quadraticCurveTo(x, y, x, y + glowSize);
+          ctx.quadraticCurveTo(x, y, x - glowSize, y);
+          ctx.quadraticCurveTo(x, y, x, y - glowSize);
+        }
         ctx.closePath();
+        
         ctx.fillStyle = `rgba(${s.rgb}, ${alpha * 0.3})`;
         ctx.fill();
       }

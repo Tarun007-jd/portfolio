@@ -32,7 +32,7 @@ html {
 }
 
 body {
-    background: 
+    background:
         radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.15) 0%, transparent 50%),
         radial-gradient(ellipse at bottom, #0b1c2a 0%, #080d13 50%, #06090f 100%);
@@ -42,11 +42,19 @@ body {
 }
 
 @keyframes sparkle {
-    0%, 100% { opacity: 0.15; }
-    50% { opacity: 1; }
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
 
-body::before, body::after {
+body::before,
+body::after {
     content: '';
     position: fixed;
     top: 0;
@@ -58,7 +66,7 @@ body::before, body::after {
 }
 
 body::before {
-    background-image: 
+    background-image:
         radial-gradient(circle at 40px 60px, #ffffff 1.5px, transparent 2.5px),
         radial-gradient(circle at 150px 200px, #ffffff 1.5px, transparent 2.5px),
         radial-gradient(circle at 250px 80px, #ffffff 1.5px, transparent 2.5px),
@@ -71,7 +79,7 @@ body::before {
 }
 
 body::after {
-    background-image: 
+    background-image:
         radial-gradient(circle at 80px 150px, #ffffff 1.5px, transparent 2.5px),
         radial-gradient(circle at 200px 50px, #ffffff 1.5px, transparent 2.5px),
         radial-gradient(circle at 300px 250px, #ffffff 1.5px, transparent 2.5px),
@@ -84,7 +92,8 @@ body::after {
 }
 
 /* Magical Shooting Stars */
-html::before, html::after {
+html::before,
+html::after {
     content: '';
     position: fixed;
     background: linear-gradient(90deg, transparent 0%, var(--main-color) 60%, #ffffff 100%);
@@ -111,10 +120,25 @@ html::after {
 }
 
 @keyframes magical-shoot {
-    0% { transform: rotate(135deg) translateX(-200px) scale(0.2); opacity: 0; }
-    8% { opacity: 1; transform: rotate(135deg) translateX(800px) scale(1); }
-    22% { transform: rotate(135deg) translateX(2500px) scale(0.2); opacity: 0; }
-    100% { transform: rotate(135deg) translateX(2500px) scale(0.2); opacity: 0; }
+    0% {
+        transform: rotate(135deg) translateX(-200px) scale(0.2);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+        transform: rotate(135deg) translateX(800px) scale(1);
+    }
+
+    22% {
+        transform: rotate(135deg) translateX(2500px) scale(0.2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: rotate(135deg) translateX(2500px) scale(0.2);
+        opacity: 0;
+    }
 }
 
 section {
